@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Control Panel | PGL</title>
+    
+    <!-- 🔴🔴🔴 CHANGE THESE TWO LINES WITH YOUR INFO 🔴🔴🔴 -->
+    <script>
+        const GITHUB_TOKEN = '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';
+        const GIST_ID = 'f21d11631282628cd84c0d819a3b20b7';
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --army-green: #4B5320;
+            --army-dark: #2E3512;
+            --army-light: #6B7A3A;
+            --gold: #C5A44E;
+            --cream: #FFFEF9;
+            --shadow-md: 0 4px 15px rgba(0,0,0,0.15);
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #F5F5F0, #E8E4D8);
+            direction: ltr;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--cream);
+            border-radius: var(--radius-lg);
+            padding: 30px 28px;
+            max-width: 580px;
+            width: 100%;
+            box-shadow: var(--shadow-md);
+            border: 3px solid var(--army-green);
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--army-dark);
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        h2 i { color: var(--gold); margin: 0 6px; }
+
+        /* ========== Tabs ========== */
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin: 20px 0;
+            border-radius: 50px;
+            overflow: hidden;
+            border: 2px solid var(--army-green);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            background: #e8e4d8;
+            color: var(--army-dark);
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background: var(--army-green);
+            color: var(--gold);
+        }
+
+        .tab-btn i { margin: 0 6px; }
+
+        /* ========== Forms ========== */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .form-group { margin-bottom: 18px; }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: var(--army-dark);
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .form-group label i { color: var(--army-light); width: 22px; }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid #ddd;
+            border-radius: var(--radius-md);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            background: white;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--army-green);
+            box-shadow: 0 0 0 3px rgba(75,83,32,0.1);
+        }
+
+        .form-group textarea { min-height: 75px; }
+
+        .icon-preview {
+            text-align: center;
+            font-size: 2.8rem;
+            margin: 8px 0;
+            color: var(--army-green);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #4B5320, #3A4120);
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold);
+            color: var(--army-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(197,164,78,0.4);
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            display: none;
+        }
+
+        .message.success { display: block; background: #d4edda; color: #155724; border: 1px solid #28a745; }
+        .message.error { display: block; background: #f8d7da; color: #721c24; border: 1px solid #dc3545; }
+
+        .back-links {
+            text-align: center;
+            margin-top: 18px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .back-links a {
+            color: var(--army-green);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .back-links a:hover { color: var(--gold); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>
+            <i class="fas fa-cogs"></i>
+            English Control Panel
+            <i class="fas fa-cogs"></i>
+        </h2>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('app')">
+                <i class="fas fa-mobile-alt"></i> Add App
+            </button>
+            <button class="tab-btn" onclick="switchTab('game')">
+                <i class="fas fa-gamepad"></i> Add Game
+            </button>
+        </div>
+
+        <!-- App Form -->
+        <div class="tab-content active" id="tab-app">
+            <form id="appForm" onsubmit="addItem(event, 'app')">
+                <div class="form-group">
+                    <label><i class="fas fa-icons"></i> App Icon (Font Awesome Class):</label>
+                    <input type="text" id="appIcon" placeholder="e.g. fa-calculator" value="fa-mobile-alt" required>
+                    <div class="icon-preview" id="appIconPreview"><i class="fas fa-mobile-alt"></i></div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> App Name:</label>
+                    <input type="text" id="appName" placeholder="Enter app name" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-info-circle"></i> App Information:</label>
+                    <textarea id="appAbout" placeholder="Information about the app" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-book"></i> App Tutorial:</label>
+                    <textarea id="appTutorial" placeholder="How to use the app" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> App Description:</label>
+                    <textarea id="appDescription" placeholder="Full description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> App Image URL (Optional):</label>
+                    <input type="url" id="appImage" placeholder="https://example.com/image.jpg">
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-plus-circle"></i> Add App To English Website
+                </button>
+            </form>
+        </div>
+
+        <!-- Game Form -->
+        <div class="tab-content" id="tab-game">
+            <form id="gameForm" onsubmit="addItem(event, 'game')">
+                <div class="form-group">
+                    <label><i class="fas fa-icons"></i> Game Icon (Font Awesome Class):</label>
+                    <input type="text" id="gameIcon" placeholder="e.g. fa-chess" value="fa-gamepad" required>
+                    <div class="icon-preview" id="gameIconPreview"><i class="fas fa-gamepad"></i></div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Game Name:</label>
+                    <input type="text" id="gameName" placeholder="Enter game name" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-info-circle"></i> Game Information:</label>
+                    <textarea id="gameAbout" placeholder="Information about the game" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-book"></i> Game Tutorial:</label>
+                    <textarea id="gameTutorial" placeholder="How to play the game" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Game Description:</label>
+                    <textarea id="gameDescription" placeholder="Full description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> Game Image URL (Optional):</label>
+                    <input type="url" id="gameImage" placeholder="https://example.com/image.jpg">
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-plus-circle"></i> Add Game To English Website
+                </button>
+            </form>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <div class="back-links">
+            <a href="english.html"><i class="fas fa-arrow-left"></i> English Website</a>
+            <a href="add-fa.html"><i class="fas fa-globe"></i> Persian Panel</a>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // GitHub Gist API
+        // ============================================================
+        const GIST_API_URL = `https://api.github.com/gists/${GIST_ID}`;
+        const HEADERS = {
+            'Authorization': `token ${GITHUB_TOKEN}`,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+        };
+
+        async function readGist() {
+            const response = await fetch(GIST_API_URL, { headers: HEADERS });
+            const data = await response.json();
+            return JSON.parse(data.files['pgl-data.json'].content);
+        }
+
+        async function updateGist(newContent) {
+            await fetch(GIST_API_URL, {
+                method: 'PATCH',
+                headers: HEADERS,
+                body: JSON.stringify({
+                    files: { 'pgl-data.json': { content: JSON.stringify(newContent, null, 2) } }
+                })
+            });
+        }
+
+        // ============================================================
+        // Tabs
+        // ============================================================
+        let currentTab = 'app';
+
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            
+            document.getElementById('message').style.display = 'none';
+        }
+
+        // ============================================================
+        // Icon Preview
+        // ============================================================
+        document.getElementById('appIcon').addEventListener('input', function() {
+            document.getElementById('appIconPreview').innerHTML = `<i class="fas ${this.value.trim() || 'fa-mobile-alt'}"></i>`;
+        });
+
+        document.getElementById('gameIcon').addEventListener('input', function() {
+            document.getElementById('gameIconPreview').innerHTML = `<i class="fas ${this.value.trim() || 'fa-gamepad'}"></i>`;
+        });
+
+        // ============================================================
+        // Add Item
+        // ============================================================
+        async function addItem(event, type) {
+            event.preventDefault();
+            
+            const messageEl = document.getElementById('message');
+            messageEl.className = 'message';
+            messageEl.style.display = 'none';
+            
+            const prefix = type === 'app' ? 'app' : 'game';
+            
+            const itemData = {
+                icon: document.getElementById(prefix + 'Icon').value.trim(),
+                name: document.getElementById(prefix + 'Name').value.trim(),
+                about: document.getElementById(prefix + 'About').value.trim(),
+                tutorial: document.getElementById(prefix + 'Tutorial').value.trim(),
+                description: document.getElementById(prefix + 'Description').value.trim(),
+                image: document.getElementById(prefix + 'Image').value.trim(),
+                dateAdded: new Date().toISOString()
+            };
+            
+            const storeKey = type === 'app' ? 'apps_en' : 'games_en';
+            const label = type === 'app' ? 'App' : 'Game';
+            
+            try {
+                const allData = await readGist();
+                allData[storeKey].push(itemData);
+                await updateGist(allData);
+                
+                messageEl.className = 'message success';
+                messageEl.textContent = `✅ ${label} successfully added to English website!`;
+                messageEl.style.display = 'block';
+                
+                document.getElementById(prefix + 'Form').reset();
+                document.getElementById(prefix + 'IconPreview').innerHTML = `<i class="fas fa-${type === 'app' ? 'mobile-alt' : 'gamepad'}"></i>`;
+                messageEl.scrollIntoView({ behavior: 'smooth' });
+                
+            } catch (error) {
+                messageEl.className = 'message error';
+                messageEl.textContent = '❌ Error saving! Please try again.';
+                messageEl.style.display = 'block';
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>
